@@ -110,6 +110,7 @@
     tagger.defaults = {
         allow_duplicates: false,
         allow_spaces: true,
+        delimiter: ',',
         completion: {
             list: [],
             delay: 400,
@@ -165,7 +166,7 @@
           // ref: https://stackoverflow.com/a/46012210/387194
           var inputProto = window.HTMLInputElement.prototype;
           var nativeInputValueSetter = Object.getOwnPropertyDescriptor(inputProto, 'value').set;
-          nativeInputValueSetter.call(this._input, this._tags.join(','));
+          nativeInputValueSetter.call(this._input, this._tags.join(this._settings.delimiter));
           this._input.dispatchEvent(new Event('input', { bubbles: true }));
         },
         // --------------------------------------------------------------------------------------
@@ -188,8 +189,9 @@
             }
             // ----------------------------------------------------------------------------------
             this._new_input_tag.addEventListener('keydown', function(event) {
-                if (event.keyCode === 13 || event.keyCode === 188 ||
-                    (event.keyCode === 32 && !self._settings.allow_spaces)) { // enter || comma || space
+                var delimiter = self._settings.delimiter;
+                if (event.keyCode === 13 || event.key === delimiter ||
+                    (event.keyCode === 32 && !self._settings.allow_spaces)) { // enter || delimiter || space
                     if (self.add_tag(self._new_input_tag.value.trim())) {
                         self._new_input_tag.value = '';
                     }
@@ -290,7 +292,9 @@
         },
         // --------------------------------------------------------------------------------------
         tags_from_input: function() {
-            this._tags = this._input.value.split(/\s*,\s*/).filter(Boolean);
+            var delimiter = escape_regex(this._settings.delimiter);
+            this._tags = this._input.value.split(new RegExp('\\s*' + delimiter + '\\s*'))
+                .filter(Boolean);
             this._tags.forEach(this._new_tag.bind(this));
         },
         // --------------------------------------------------------------------------------------

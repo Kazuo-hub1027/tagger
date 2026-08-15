@@ -92,6 +92,7 @@ See demo in action on [CodePen](https://codepen.io/jcubic/pen/YzRdbmp?editors=00
 * **wrap** (default false) allow tags to wrap onto new lines instead of overflow scroll
 * **allow_duplicates** (default false)
 * **allow_spaces** (default true)
+* **delimiter** `string` (default `,`) character that separates the tags in the value of the original input, pressing it also creates a tag
 * **add_on_blur** (default false)
 * **completion** `{list: string[] | function(): Promise(string[])|string[], delay: miliseconds, min_length: number}`
 * **link** `function(name): string|false` it should return what should be in href attribute or false

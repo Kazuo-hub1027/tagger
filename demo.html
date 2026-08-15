@@ -18,6 +18,9 @@
   <input type="text" value="charles,louis,michel" name="tags2" />
   <input type="text" value="charles,louis,michel" name="tags3a" />
   <input type="text" value="charles,louis,michel,lorem,ipsum,dolor,sit,amet,this is some long tag that should be wrapped" name="tags3b" />
+  <h2>Semicolon delimiter</h2>
+  <input type="text" value="apple;banana" name="tags4" />
+  <p>input value: <code id="tags4-value"></code></p>
 <script src="tagger.js"></script>
 <script>
   var t1 = tagger(document.querySelector('[name="tags"]'), {
@@ -45,6 +48,18 @@
           return `javascript:alert('${name}');`;
       }
   });
+  var input4 = document.querySelector('[name="tags4"]');
+  var output4 = document.querySelector('#tags4-value');
+  var t4 = tagger(input4, {
+      allow_spaces: true,
+      delimiter: ';',
+      link: function() { return false; }
+  });
+  input4.addEventListener('input', show_value4);
+  show_value4();
+  function show_value4() {
+      output4.textContent = input4.value;
+  }
 </script>
 </body>
 </html>
